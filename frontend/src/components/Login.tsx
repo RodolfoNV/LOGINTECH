@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { generateWallet } from './walletLocal';
 import { BiometricService } from './BiometricService';
+import './login.css'; // Asegúrate de tener este archivo
 
 export default function Login({ onLogin }: { onLogin: (username: string, wallet: any) => void }) {
     const [username, setUsername] = useState("");
@@ -11,6 +12,7 @@ export default function Login({ onLogin }: { onLogin: (username: string, wallet:
     const [authMethod, setAuthMethod] = useState<"biometric" | "password" | null>(null);
     const [isBiometricSupported, setIsBiometricSupported] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
+    const [activeAuth, setActiveAuth] = useState<"biometric" | "password" | "qr">("password");
 
     useEffect(() => {
         checkBiometricSupport();
@@ -27,12 +29,14 @@ export default function Login({ onLogin }: { onLogin: (username: string, wallet:
     };
 
     const handleBiometricLogin = async () => {
-        if (!username) {
+        if (!username.trim()) {
             setError("Ingresa tu usuario.");
             return;
         }
 
         setIsLoading(true);
+        setError("");
+        
         try {
             const hasCredentials = await BiometricService.hasBiometricCredentials(username);
             
@@ -64,16 +68,17 @@ export default function Login({ onLogin }: { onLogin: (username: string, wallet:
     };
 
     const handleBiometricRegister = async () => {
-        if (!username) {
+        if (!username.trim()) {
             setError("Ingresa tu usuario.");
             return;
         }
 
+        setIsLoading(true);
+        setError("");
         setShowModal(true);
         setModalType("register");
         setAuthMethod("biometric");
 
-        setIsLoading(true);
         try {
             const isRegistered = await BiometricService.registerBiometric(username);
             
@@ -93,7 +98,7 @@ export default function Login({ onLogin }: { onLogin: (username: string, wallet:
     };
 
     const handlePasswordLogin = () => {
-        if (!username) {
+        if (!username.trim()) {
             setError("Ingresa tu usuario.");
             return;
         }
@@ -103,64 +108,142 @@ export default function Login({ onLogin }: { onLogin: (username: string, wallet:
     };
 
     const handlePasswordAuth = () => {
-        if (!password) {
+        if (!password.trim()) {
             setError("Ingresa tu contraseña.");
             return;
         }
         
-        const wallet = generateWallet();
+        setIsLoading(true);
+        // Simular validación de contraseña
+        setTimeout(() => {
+            const wallet = generateWallet();
+            setShowModal(false);
+            setError("");
+            setPassword("");
+            setIsLoading(false);
+            onLogin(username, wallet);
+        }, 1000);
+    };
+
+    const handleQRAuth = () => {
+        if (!username.trim()) {
+            setError("Ingresa tu usuario.");
+            return;
+        }
+        
+        setIsLoading(true);
+        // Simular autenticación QR
+        setTimeout(() => {
+            const wallet = generateWallet();
+            setError("");
+            setIsLoading(false);
+            onLogin(username, wallet);
+        }, 1500);
+    };
+
+    const handleCloseModal = () => {
         setShowModal(false);
-        setError("");
         setPassword("");
-        onLogin(username, wallet);
+        setIsLoading(false);
     };
 
     return (
         <div className="login-container">
-            <h1>Iniciar Sesión - Stellar DApp</h1>
-            <input
-                type="text"
-                placeholder="Usuario"
-                value={username}
-                onChange={e => { setUsername(e.target.value); setError(""); }}
-            />
-            {error && <p style={{ color: "red" }}>{error}</p>}
-            
-            <div className="auth-buttons">
-                {isBiometricSupported && (
-                    <>
+            <div className="login-card">
+                <div className="login-header">
+                    <h1>Iniciar Sesión</h1>
+                    <p>Stellar DApp - Sistema de Préstamos</p>
+                </div>
+
+                <div className="auth-tabs">
+                    <button 
+                        className={`tab-button ${activeAuth === 'password' ? 'active' : ''}`}
+                        onClick={() => setActiveAuth('password')}
+                    >
+                        Contraseña
+                    </button>
+                    <button 
+                        className={`tab-button ${activeAuth === 'biometric' ? 'active' : ''}`}
+                        onClick={() => setActiveAuth('biometric')}
+                        disabled={!isBiometricSupported}
+                    >
+                        Huella
+                    </button>
+                    <button 
+                        className={`tab-button ${activeAuth === 'qr' ? 'active' : ''}`}
+                        onClick={() => setActiveAuth('qr')}
+                    >
+                        QR
+                    </button>
+                </div>
+
+                <div className="auth-content">
+                    <div className="input-group">
+                        <label htmlFor="username">Usuario</label>
+                        <input
+                            type="text"
+                            id="username"
+                            placeholder="Ingresa tu usuario"
+                            value={username}
+                            onChange={e => { setUsername(e.target.value); setError(""); }}
+                            className={error && !username ? 'input-error' : ''}
+                        />
+                    </div>
+
+                    {error && <div className="error-message">{error}</div>}
+
+                    {activeAuth === 'password' && (
                         <button 
-                            className="button-primary biometric-btn" 
-                            onClick={handleBiometricLogin}
-                            disabled={isLoading}
+                            className="auth-button primary"
+                            onClick={handlePasswordLogin}
+                            disabled={isLoading || !username.trim()}
                         >
-                            {isLoading ? "Procesando..." : "Iniciar con Huella"}
+                            {isLoading ? "Verificando..." : "Iniciar con Contraseña"}
                         </button>
+                    )}
+
+                    {activeAuth === 'biometric' && isBiometricSupported && (
+                        <div className="biometric-buttons">
+                            <button 
+                                className="auth-button primary"
+                                onClick={handleBiometricLogin}
+                                disabled={isLoading || !username.trim()}
+                            >
+                                {isLoading ? "Procesando..." : "Iniciar con Huella"}
+                            </button>
+                            <button 
+                                className="auth-button secondary"
+                                onClick={handleBiometricRegister}
+                                disabled={isLoading || !username.trim()}
+                            >
+                                {isLoading ? "Registrando..." : "Registrar Huella"}
+                            </button>
+                        </div>
+                    )}
+
+                    {activeAuth === 'qr' && (
                         <button 
-                            className="button-secondary" 
-                            onClick={handleBiometricRegister}
-                            disabled={isLoading}
+                            className="auth-button primary qr-button"
+                            onClick={handleQRAuth}
+                            disabled={isLoading || !username.trim()}
                         >
-                            {isLoading ? "Registrando..." : "Registrar Huella"}
+                            {isLoading ? "Generando QR..." : "Escanear Código QR"}
                         </button>
-                    </>
-                )}
-                
-                <button 
-                    className="button-primary password-btn" 
-                    onClick={handlePasswordLogin}
-                    disabled={isLoading}
-                >
-                Contraseña
-                </button>
+                    )}
+
+                    {activeAuth === 'biometric' && !isBiometricSupported && (
+                        <div className="warning-message">
+                            ⚠️ La autenticación biométrica no está disponible en este dispositivo
+                        </div>
+                    )}
+                </div>
+
+                <div className="login-footer">
+                    <p>¿Problemas para acceder? <a href="#support">Contactar soporte</a></p>
+                </div>
             </div>
 
-            {!isBiometricSupported && (
-                <p style={{ color: 'orange', fontSize: '0.9rem' }}>
-                    La autenticación biométrica no está disponible en este dispositivo
-                </p>
-            )}
-
+            {/* Modal de autenticación */}
             {showModal && (
                 <div className="modal-backdrop">
                     <div className="modal">
@@ -181,33 +264,42 @@ export default function Login({ onLogin }: { onLogin: (username: string, wallet:
                                         <div className="fingerprint"></div>
                                     </div>
                                 </div>
-                                <p style={{ fontSize: '0.9rem', color: '#888' }}>
+                                <p className="modal-help">
                                     {modalType === "login" 
                                         ? "Escanea tu huella para autenticarte"
                                         : "Sigue las instrucciones de tu dispositivo para registrar tu huella"}
                                 </p>
+                                {isLoading && (
+                                    <div className="loading-spinner">Procesando...</div>
+                                )}
                             </>
                         ) : (
                             <>
                                 <h2>Ingresa tu Contraseña</h2>
-                                <input
-                                    type="password"
-                                    placeholder="Contraseña"
-                                    value={password}
-                                    onChange={e => setPassword(e.target.value)}
-                                    className="modal-input"
-                                    onKeyPress={(e) => e.key === 'Enter' && handlePasswordAuth()}
-                                />
-                                <button className="button-primary" onClick={handlePasswordAuth}>
-                                    Iniciar Sesión
+                                <div className="input-group">
+                                    <input
+                                        type="password"
+                                        placeholder="Contraseña"
+                                        value={password}
+                                        onChange={e => setPassword(e.target.value)}
+                                        className="modal-input"
+                                        onKeyPress={(e) => e.key === 'Enter' && handlePasswordAuth()}
+                                    />
+                                </div>
+                                <button 
+                                    className="auth-button primary" 
+                                    onClick={handlePasswordAuth}
+                                    disabled={isLoading || !password.trim()}
+                                >
+                                    {isLoading ? "Verificando..." : "Iniciar Sesión"}
                                 </button>
                             </>
                         )}
-                        <button className="button-secondary" onClick={() => {
-                            setShowModal(false);
-                            setPassword("");
-                            setIsLoading(false);
-                        }}>
+                        <button 
+                            className="auth-button secondary" 
+                            onClick={handleCloseModal}
+                            disabled={isLoading}
+                        >
                             Cancelar
                         </button>
                     </div>

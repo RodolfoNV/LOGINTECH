@@ -196,7 +196,6 @@ export default function Dashboard({ user, logout, loans, onSectionChange }: Dash
                 </div>
               ) : (
                 <button className="connect-wallet-btn" onClick={connectWallet}>
-                  🔗 Conectar Wallet
                 </button>
               )}
             </div>
@@ -300,35 +299,6 @@ export default function Dashboard({ user, logout, loans, onSectionChange }: Dash
                     📄 Descargar Estados
                   </button>
                 </div>
-              </div>
-
-              {/* Widget de Estado de Wallet */}
-              <div className="widget wallet-widget">
-                <h3>🔗 Wallet Stellar</h3>
-                {wallet ? (
-                  <div className="wallet-connected">
-                    <div className="wallet-address">
-                      <strong>Dirección:</strong>
-                      <code>{wallet.substring(0, 20)}...{wallet.substring(wallet.length - 10)}</code>
-                    </div>
-                    <div className="wallet-balance-display">
-                      <strong>Balance:</strong>
-                      <span className="balance-amount">{balance} XLM</span>
-                    </div>
-                    <div className="wallet-actions">
-                      <button className="wallet-action-btn">📤 Enviar</button>
-                      <button className="wallet-action-btn">📥 Recibir</button>
-                      <button className="wallet-action-btn">🔄 Intercambiar</button>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="wallet-disconnected">
-                    <p>Conecta tu wallet Stellar para gestionar pagos</p>
-                    <button className="connect-btn" onClick={connectWallet}>
-                      🔗 Conectar Freighter
-                    </button>
-                  </div>
-                )}
               </div>
 
               {/* Widget de Programa de Referidos */}

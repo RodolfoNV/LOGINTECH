@@ -1,88 +1,112 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 
 interface Notification {
   id: string;
-  type: 'warning' | 'info' | 'success' | 'error';
+  type: "warning" | "info" | "success" | "error";
   title: string;
   message: string;
   date: Date;
   read: boolean;
 }
 
-export default function Notifications() {
-  const [notifications, setNotifications] = useState<Notification[]>([]);
-  const [showPanel, setShowPanel] = useState(false);
+interface NotificationsProps {
+  notifications: Notification[];
+  onMarkAsRead: (id: string) => void;
+  onClearAll: () => void;
+}
 
-  useEffect(() => {
-    // Simular notificaciones
-    const mockNotifications: Notification[] = [
-      {
-        id: '1',
-        type: 'warning',
-        title: 'Pago Próximo',
-        message: 'Tu préstamo #001 vence en 3 días',
-        date: new Date(),
-        read: false
-      },
-      {
-        id: '2',
-        type: 'success',
-        title: 'Pago Confirmado',
-        message: 'El pago de $500 fue procesado exitosamente',
-        date: new Date(Date.now() - 86400000),
-        read: true
-      }
-    ];
-    setNotifications(mockNotifications);
-  }, []);
+const Notifications: React.FC<NotificationsProps> = ({ 
+  notifications, 
+  onMarkAsRead, 
+  onClearAll 
+}) => {
+  const formatDate = (date: Date) => {
+    return new Date(date).toLocaleDateString('es-MX', {
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+  };
 
-  const markAsRead = (id: string) => {
-    setNotifications(notifs => 
-      notifs.map(n => n.id === id ? { ...n, read: true } : n)
-    );
+  const getNotificationIcon = (type: string) => {
+    switch (type) {
+      case 'warning': return '⚠️';
+      case 'info': return 'ℹ️';
+      case 'success': return '✅';
+      case 'error': return '❌';
+      default: return '📢';
+    }
+  };
+
+  const getNotificationColor = (type: string) => {
+    switch (type) {
+      case 'warning': return '#ffaa00';
+      case 'info': return '#00aaff';
+      case 'success': return '#00ff88';
+      case 'error': return '#ff4444';
+      default: return '#888';
+    }
   };
 
   const unreadCount = notifications.filter(n => !n.read).length;
 
   return (
-    <div className="notifications-container">
-      <button 
-        className="notification-bell" 
-        onClick={() => setShowPanel(!showPanel)}
-      >
-        🔔 {unreadCount > 0 && <span className="badge">{unreadCount}</span>}
-      </button>
+    <div className="notifications-page">
+      <div className="section-header">
+        <h1>Notificaciones</h1>
+        <p>Mantente informado sobre tus actividades</p>
+        
+        <div className="notifications-actions">
+          <button 
+            className="btn-secondary"
+            onClick={onClearAll}
+            disabled={unreadCount === 0}
+          >
+            Marcar todas como leídas
+          </button>
+          <span className="unread-count">
+            {unreadCount} no leídas
+          </span>
+        </div>
+      </div>
 
-      {showPanel && (
-        <div className="notifications-panel">
-          <div className="panel-header">
-            <h3>Notificaciones</h3>
-            <button onClick={() => setShowPanel(false)}>✕</button>
+      <div className="notifications-list">
+        {notifications.map((notification) => (
+          <div 
+            key={notification.id} 
+            className={`notification-item ${notification.read ? 'read' : 'unread'}`}
+            onClick={() => !notification.read && onMarkAsRead(notification.id)}
+          >
+            <div 
+              className="notification-icon"
+              style={{ backgroundColor: getNotificationColor(notification.type) }}
+            >
+              {getNotificationIcon(notification.type)}
+            </div>
+            
+            <div className="notification-content">
+              <h3>{notification.title}</h3>
+              <p>{notification.message}</p>
+              <span className="notification-time">
+                {formatDate(notification.date)}
+              </span>
+            </div>
+
+            {!notification.read && (
+              <div className="unread-indicator"></div>
+            )}
           </div>
-          
-          <div className="notifications-list">
-            {notifications.map(notification => (
-              <div 
-                key={notification.id} 
-                className={`notification-item ${notification.type} ${!notification.read ? 'unread' : ''}`}
-                onClick={() => markAsRead(notification.id)}
-              >
-                <div className="notification-icon">
-                  {notification.type === 'warning' && '⚠️'}
-                  {notification.type === 'success' && '✅'}
-                  {notification.type === 'info' && 'ℹ️'}
-                  {notification.type === 'error' && '❌'}
-                </div>
-                <div className="notification-content">
-                  <strong>{notification.title}</strong>
-                  <p>{notification.message}</p>
-                  <small>{notification.date.toLocaleDateString()}</small>
-                </div>
-              </div>
-            ))}
-          </div>
+        ))}
+      </div>
+
+      {notifications.length === 0 && (
+        <div className="empty-state">
+          <div className="empty-icon">🔔</div>
+          <h3>No hay notificaciones</h3>
+          <p>Las notificaciones importantes aparecerán aquí</p>
         </div>
       )}
     </div>
   );
-}
+};
+
+export default Notifications;
