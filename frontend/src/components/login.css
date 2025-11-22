@@ -1,0 +1,348 @@
+/* Contenedor principal */
+.login-container {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  margin-top: 70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  padding: 30px 20px;
+  background: #111;
+  border-radius: 12px;
+  box-shadow: 0 0 20px #00bcd4;
+}
+
+/* Título */
+.login-container h1 {
+  color: #00eaff;
+  margin-bottom: 10px;
+  font-size: 1.6rem;
+}
+
+/* Inputs */
+.login-container input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 2px solid #00eaff;
+  background: #000;
+  color: rgb(194, 201, 203);
+  font-size: 1rem;
+  outline: none;
+  transition: 0.2s ease-in-out;
+}
+
+.login-container input:focus {
+  border-color: #00ffe1;
+  box-shadow: 0 0 10px #00ffe1;
+}
+
+/* Botones de autenticación */
+.auth-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.biometric-btn {
+  background: linear-gradient(90deg, #00eaff 0%, #00ff88 100%);
+}
+
+.password-btn {
+  background: linear-gradient(90deg, #00eaff 0%, #ff6b6b 100%);
+}
+
+.button-secondary {
+  background: transparent;
+  border: 2px solid #00eaff;
+  color: #00eaff;
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.1rem;
+  transition: all 0.2s;
+  margin-top: 10px;
+}
+
+.button-secondary:hover {
+  background: #00eaff;
+  color: #111;
+}
+
+/* Botón principal */
+.button-primary {
+  background: linear-gradient(90deg, #00eaff 0%, #4aa3ff 100%);
+  color: #111;
+  border: none;
+  border-radius: 8px;
+  padding: 14px 24px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 2px 8px #00eaff44;
+  transition: background 0.2s;
+  margin-top: 10px;
+  width: 100%;
+}
+
+.button-primary:hover {
+  background: linear-gradient(90deg, #00ffe1 0%, #1f8fff 100%);
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: #222;
+  padding: 32px 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px #00bcd455;
+  text-align: center;
+  min-width: 350px;
+  border: 2px solid #00eaff;
+}
+
+.modal h2 {
+  color: #00eaff;
+  margin-bottom: 15px;
+}
+
+.modal p {
+  color: #c8d1d6;
+  margin-bottom: 20px;
+}
+
+.modal-input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 2px solid #00eaff;
+  background: #000;
+  color: rgb(187, 188, 198);
+  font-size: 1rem;
+  outline: none;
+  margin-bottom: 15px;
+}
+
+.biometric-icon {
+  font-size: 3rem;
+  margin: 20px 0;
+}
+
+/* Estilos responsivos */
+@media (max-width: 480px) {
+  .login-container {
+    margin-top: 40px;
+    padding: 20px 15px;
+  }
+  
+  .modal {
+    min-width: 300px;
+    margin: 20px;
+  }
+}
+
+/* Resto de tus estilos existentes... */
+.section {
+  background: #181f2a;
+  border-radius: 18px;
+  box-shadow: 0 4px 24px #00bcd455;
+  padding: 32px;
+  margin: 32px auto;
+  max-width: 600px;
+  color: #9ca5ab;
+}
+
+.section-title {
+  color: #00eaff;
+  font-size: 2rem;
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.input-group {
+  margin-bottom: 18px;
+}
+
+.input-label {
+  display: block;
+  margin-bottom: 6px;
+  color: #00eaff;
+  font-weight: bold;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 2px solid #00eaff;
+  background: #222;
+  color: rgb(172, 183, 190);
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.card {
+  background: linear-gradient(135deg, #1b2233 0%, #4aa3ff 100%);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.25);
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 24px;
+  color: #c6c8cf;
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+body {
+  background: #135470;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.main-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 260px;
+  background: #fff;
+  border-right: 1px solid #eee;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 0;
+}
+
+.sidebar-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.logo {
+  width: 48px;
+  margin-bottom: 8px;
+}
+
+.sidebar nav button {
+  display: block;
+  width: 100%;
+  padding: 12px 24px;
+  background: none;
+  border: none;
+  text-align: left;
+  font-size: 1rem;
+  color: #444;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.sidebar nav button.active,
+.sidebar nav button:hover {
+  background: #ececff;
+  color: #6c63ff;
+  font-weight: bold;
+}
+
+.sidebar-footer {
+  text-align: center;
+  color: #aaa;
+  font-size: 0.9rem;
+  margin-top: 24px;
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  background: #fff;
+  padding: 16px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #eee;
+}
+
+main {
+  padding: 32px;
+}
+
+/* Animación de huella digital */
+.biometric-animation {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.fingerprint-scanner {
+  width: 80px;
+  height: 80px;
+  border: 2px solid #00eaff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  animation: pulse 2s infinite;
+}
+
+.fingerprint {
+  width: 40px;
+  height: 60px;
+  background: 
+    radial-gradient(circle at 20px 20px, #00eaff 2px, transparent 3px),
+    radial-gradient(circle at 40px 20px, #00eaff 2px, transparent 3px),
+    linear-gradient(90deg, transparent 30%, #00eaff 30%, #00eaff 70%, transparent 70%);
+  background-size: 60px 60px;
+  opacity: 0.8;
+  animation: scan 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 10px #00eaff; }
+  50% { box-shadow: 0 0 20px #00eaff; }
+}
+
+@keyframes scan {
+  0%, 100% { transform: translateY(0); opacity: 0.8; }
+  50% { transform: translateY(10px); opacity: 1; }
+}
+
+/* Estados de carga */
+.button-primary:disabled,
+.button-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
